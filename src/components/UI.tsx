@@ -29,10 +29,6 @@ export function PageHeader({ title, subtitle, actions }: {
   </header>;
 }
 
-export function DemoNote() {
-  return <p className="demo-note">Демо-версия · демонстрационные данные, сервер не подключён</p>;
-}
-
 export function Notice({ message, onClose }: { message: string; onClose: () => void }) {
   return <div className="notice" role="status">
     <span>{message}</span>

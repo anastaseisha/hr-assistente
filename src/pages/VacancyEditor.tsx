@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAppStore } from '../state/AppStore';
-import { Badge, Button, DemoNote, Notice, PageHeader, Panel } from '../components/UI';
+import { Badge, Button, Notice, PageHeader, Panel } from '../components/UI';
 import type { Criterion, Platform, Priority, Vacancy } from '../types';
 
 function blankVacancy(): Vacancy {
@@ -61,8 +61,8 @@ export function VacancyEditor() {
     });
     if (!saved) { setMessage('Не удалось сохранить вакансию.'); return; }
     navigate('/vacancies', { state: { notice: publish
-      ? 'Вакансия отмечена опубликованной в демо-версии. На внешних площадках она не размещена.'
-      : 'Изменения вакансии сохранены в демонстрационном состоянии.' } });
+      ? 'Вакансия опубликована.'
+      : 'Изменения вакансии сохранены.' } });
     } catch { setMessage('Не удалось сохранить вакансию. Попробуй ещё раз.'); }
   };
 
@@ -80,21 +80,20 @@ export function VacancyEditor() {
         </Button>
         <Button onClick={() => save(true)}>Опубликовать</Button>
       </>} />
-    <DemoNote />
     {message && <Notice message={message} onClose={() => setMessage('')} />}
     <div className="two-cols editor-cols">
       <Panel>
         <h2>Основное</h2>
         <label className="field-label">Название
           <input value={form.title} onChange={event => change('title', event.target.value)}
-            placeholder="Backend-разработчик" maxLength={120} />
+            placeholder="Название вакансии" maxLength={120} />
         </label>
         <div className="field-grid">
           <label className="field-label">Отдел
-            <input value={form.department} onChange={event => change('department', event.target.value)} placeholder="ИТ" />
+            <input value={form.department} onChange={event => change('department', event.target.value)} placeholder="Отдел" />
           </label>
           <label className="field-label">Город
-            <input value={form.city} onChange={event => change('city', event.target.value)} placeholder="Екатеринбург" />
+            <input value={form.city} onChange={event => change('city', event.target.value)} placeholder="Город" />
           </label>
         </div>
         <div className="field-label">Площадки публикации

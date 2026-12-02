@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppStore } from '../state/AppStore';
-import { Badge, Button, DemoNote, Notice, PageHeader, Panel, Progress } from '../components/UI';
+import { Badge, Button, Notice, PageHeader, Panel, Progress } from '../components/UI';
 import type { VacancyStatus } from '../types';
 
 const tones: Record<VacancyStatus, 'green' | 'orange' | 'blue'> = {
@@ -23,7 +23,6 @@ export function Vacancies() {
     <PageHeader title="Вакансии"
       subtitle={`${data.vacancies.filter(item => item.status !== 'Черновик').length} открытых · управление вакансиями`}
       actions={<Link className="button primary" to="/vacancies/new">Создать вакансию</Link>} />
-    <DemoNote />
     {message && <Notice message={message} onClose={() => setMessage('')} />}
     <Panel className="vacancies-panel">
       <div className="toolbar">
